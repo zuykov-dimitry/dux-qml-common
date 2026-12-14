@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import qs.DCommon.Common
-import qs.Services
 import qs.DCommon.Widgets
 
 FocusScope {
@@ -900,16 +899,6 @@ FocusScope {
                 Paths.copyPathToClipboard(itemMenu.entry.path);
             }
         }
-
-        FileMenuItem {
-            visible: NetworkService.uriForPath(itemMenu.entry.path) !== ""
-            iconName: "link"
-            text: I18n.tr("Copy URI", "file browser item context menu action")
-            onClicked: {
-                itemMenu.close();
-                Paths.copyPathToClipboard(NetworkService.uriForPath(itemMenu.entry.path));
-            }
-        }
     }
 
     FileMenu {
@@ -933,16 +922,6 @@ FocusScope {
             onClicked: {
                 backgroundMenu.close();
                 Paths.copyPathToClipboard(browser.path);
-            }
-        }
-
-        FileMenuItem {
-            visible: NetworkService.uriForPath(browser.path) !== ""
-            iconName: "link"
-            text: I18n.tr("Copy URI", "file browser item context menu action")
-            onClicked: {
-                backgroundMenu.close();
-                Paths.copyPathToClipboard(NetworkService.uriForPath(browser.path));
             }
         }
     }
